@@ -6,16 +6,16 @@
 makeCacheMatrix <- function(x = matrix()) {
   inv <- NULL
   
-  # Set the matrix
+  # first I set the matrix
   set <- function(y) {
     x <<- y
     inv <<- NULL
   }
   
-  # Get the matrix
+  # then i get the matrix
   get <- function() x
   
-  # Set the inverse
+  # Then I set the inverse
   setInverse <- function(inverse) inv <<- inverse
   
   # Get the inverse
@@ -33,7 +33,7 @@ makeCacheMatrix <- function(x = matrix()) {
 ## The function creates a special matrix object of four functions. The <<- operator does lexical scoping, allowing functions to access and modify variables.
 
 cacheSolve <- function(x, ...) {
-  # Try to get cached inverse
+  # firstly, I tried to get cached inverse
   inv <- x$getInverse()
   
   # If cached, return it
@@ -42,7 +42,7 @@ cacheSolve <- function(x, ...) {
     return(inv)
   }
   
-  # Otherwise, calculate the inverse
+  # Otherwise, I calculated the inverse
   mat <- x$get()
   inv <- solve(mat, ...)
   x$setInverse(inv)
